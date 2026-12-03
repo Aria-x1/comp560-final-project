@@ -2,7 +2,7 @@
 
 COMP 560 final project.
 
-**Team:** Jianan Lei (PID: TODO), Jingxi Chai (730705228), Xinyi Xu (730703821), Yanqiu Hu (730664676)
+**Team:** Jianan Lei (730571205), Jingxi Chai (730705228), Xinyi Xu (730703821), Yanqiu Hu (730664676)
 
 ## Repository layout
 
