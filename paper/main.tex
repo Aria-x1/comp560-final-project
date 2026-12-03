@@ -14,14 +14,15 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{graphicx}
+\hypersetup{hidelinks}
 
-\title{When Should a Multimodal LLM Overrule CLIP? Margin-Based Selective Reranking on Oxford-IIIT Pet}
+\title{When Should a Multimodal LLM Overrule CLIP?\\Selective Reranking on Oxford-IIIT Pet}
 
 \author{%
-  Jianan Lei (PID: \texttt{TODO}) \And
-  Jingxi Chai (PID: \texttt{730705228}) \And
-  Xinyi Xu (PID: \texttt{730703821}) \And
-  Yanqiu Hu (PID: \texttt{730664676}) \\
+  \textbf{Jianan Lei} (PID: \texttt{730571205}) \quad
+  \textbf{Jingxi Chai} (PID: \texttt{730705228}) \\
+  \textbf{Xinyi Xu} (PID: \texttt{730703821}) \quad
+  \textbf{Yanqiu Hu} (PID: \texttt{730664676}) \\
   University of North Carolina at Chapel Hill \\
   COMP 560 Final Project
 }
@@ -30,60 +31,69 @@
 \maketitle
 
 \begin{abstract}
-Retrieve-and-rerank pipelines let a multimodal LLM (MLLM) rerank the candidate
-labels of a CLIP retriever, but calling the MLLM on every image is expensive and
-can overturn correct CLIP predictions. We study a simple gate: call the MLLM
-only when CLIP's top-1/top-2 margin is below a threshold set without labels from
-a calibration split. On Oxford-IIIT Pet (37 breeds) with Qwen2.5-VL-7B-Instruct,
-the gate matched always-reranking on a 222-image pilot (88.29\% vs.\ 86.94\% for
-CLIP) using about half the calls, but did not reproduce the gain on a
-pre-specified 740-image follow-up (90.54\% vs.\ 90.81\%). Its advantage over
-random routing of the same number of images was not distinguishable from zero in
-either cohort. Exploratory low-budget analyses suggest that uncertainty-based
-selection beats random selection at small budgets, which we report as a
-hypothesis rather than a finding. We analyze where reranking helps and hurts and
-release code that reproduces every number.
+Retrieve-and-rerank pipelines use a multimodal LLM (MLLM) to refine CLIP's
+candidate labels, but reranking can also overturn correct predictions. We study
+when to call Qwen2.5-VL-7B-Instruct on Oxford-IIIT Pet (37 breeds). A gate based
+on CLIP's top-1/top-2 margin, calibrated without labels, matched always-reranking
+on a 222-image pilot (88.29\% vs.\ 86.94\% for CLIP) with about half the calls.
+It did not reproduce the gain on a 740-image follow-up (90.54\% vs.\ 90.81\%),
+and its advantage over matched-random routing was uncertain in both cohorts.
+An exploratory comparison at fixed 10--25\% budgets found gains over random
+routing for both margin and top-1-score selection, without a clear winner
+between them. Error analysis shows why identifying uncertainty is insufficient:
+the reranker must correct more predictions than it harms. We release CPU-only
+evaluation code and treat the low-budget findings as candidates for independent
+validation.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
-Fine-grained recognition is a natural fit for retrieve-and-rerank: CLIP~\cite{radford2021clip}
-cheaply narrows 37 breeds to a short list, and an MLLM can inspect the image
-against that list. The MLLM is the expensive part, and it is not uniformly
-better than the retriever: when CLIP is already confident, a second opinion can
-only hurt. This raises a practical question: \emph{on which images is the MLLM
-worth calling?}
+Fine-grained recognition is a natural fit for retrieve-and-rerank:
+CLIP~\citep{radford2021clip} narrows the label space to a short list, and an MLLM
+inspects the image against those candidates. Reranking can correct CLIP errors,
+but it can also overturn correct predictions. Since invoking the larger model
+adds computation, we ask: \emph{which images are worth reranking?}
 
 We test one natural answer, a label-free margin gate, against the baselines that
 make the answer interpretable (CLIP only, always rerank, and a matched-random
 router that spends the same number of calls). Our contributions are:
-(i)~a controlled comparison of these policies on identical recorded MLLM
-outputs, with cohorts and analysis plan fixed before inspecting the follow-up;
-(ii)~an honest negative-to-inconclusive result: the pilot gain does not replicate;
-and (iii)~an error analysis of when reranking corrects or harms CLIP.
+(i)~a comparison on identical recorded outputs using a prespecified primary
+gate; (ii)~a separately labeled exploratory comparison of uncertainty signals
+at equal call budgets; and (iii)~an analysis of corrections and harms explaining
+why the pilot gain does not persist.
 
 \section{Related Work}
 \label{sec:related}
 \paragraph{Retrieval-augmented recognition with MLLMs.}
-RAR~\cite{liu_rar} retrieves candidate labels from a CLIP-based memory and asks
+RAR~\citep{liu_rar} retrieves candidate labels from a CLIP-based memory and asks
 an MLLM to rank them; we build on its zero-shot text-memory setting and add a
 decision about \emph{whether} to rerank. \paragraph{Selective prediction and
-model cascades.} Selective classification~\cite{geifman2017selective} abstains
-when confidence is low, and LLM cascades such as FrugalGPT~\cite{chen2023frugalgpt}
+model cascades.} Selective classification~\citep{geifman2017selective} abstains
+when confidence is low, and LLM cascades such as FrugalGPT~\citep{chen2023frugalgpt}
 route queries to a larger model only when needed. Our gate applies the same idea
 to the CLIP-to-MLLM handoff, using CLIP's logit margin as the confidence signal.
-The base models are CLIP~\cite{radford2021clip} and Qwen2.5-VL~\cite{bai2025qwen25vl}.
+The base models are CLIP~\citep{radford2021clip} and Qwen2.5-VL~\citep{bai2025qwen25vl}.
 
 \input{sections/method}
 \input{sections/experiments_results}
+\newpage
 \input{sections/error_limitations}
 
 \section{Conclusion}
 \label{sec:conclusion}
-A label-free margin gate halves MLLM calls but shows no stable accuracy gain over
-CLIP or over random routing; low-budget uncertainty routing needs validation on
-independent images.
+The original median-margin gate would reduce Qwen calls by about half, but did
+not establish an accuracy gain over CLIP or matched-random routing. The
+correction--harm balance explains this limitation: routing uncertain images is
+useful only when the reranker improves their predictions on balance.
 
+At fixed
+10--25\% budgets, both uncertainty scores showed exploratory gains over random
+routing, with no clear winner between scores. The next step is to fix a routing
+rule before evaluating previously unexamined images, then measure end-to-end
+latency. This would test whether the observed low-budget benefit generalizes
+beyond the recorded cohorts.
+
+\clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}
 

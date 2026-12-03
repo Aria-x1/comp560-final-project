@@ -73,6 +73,7 @@ def analyze(cohort):
     assert abs(rec["always_qwen_accuracy_pct"] - 100 * y.mean()) < 1e-9
     assert abs(100 * mc.mean() - 100 * exp) < 0.1, "Monte Carlo disagrees with closed form"
     summary["bootstrap_matches_handoff"] = bool(np.allclose(ci, prim["pointwise_95_ci_pp"]))
+    assert summary["bootstrap_matches_handoff"], "Bootstrap interval mismatch"
     if cohort == "pilot_222":
         s = json.loads((ROOT / "results/fresh/summary.json").read_text())
         m = {r["method"]: r for r in s["methods"]}
@@ -96,8 +97,8 @@ def write_tables(all_rows, summaries):
     md = ["| Cohort | Method | Correct | Acc. (%) | Qwen calls | Corr. | Harm | Net | p vs CLIP |",
           "|---|---|---|---|---|---|---|---|---|"]
     short = {"CLIP only": "CLIP only", "Always Qwen": "Always Qwen",
-             "Margin routing (t=3.28125)": r"Margin ($m{<}3.28$)", "Matched random (expected)": "Random (exp.)"}
-    tex = [r"\begin{table}[t]", r"\centering", r"\small", r"\setlength{\tabcolsep}{2.5pt}",
+             "Margin routing (t=3.28125)": r"Margin gate", "Matched random (expected)": "Random (exp.)"}
+    tex = [r"\begin{table}[!htbp]", r"\centering", r"\small",
            r"\begin{tabular}{lrrrrr}", r"\toprule",
            r"Method & Acc.\,(\%) & Calls & Corr. & Harm & Net \\"]
     for cohort, s in summaries.items():
@@ -118,7 +119,7 @@ def write_tables(all_rows, summaries):
         tex.append(rf"\multicolumn{{6}}{{l}}{{\quad Margin $-$ random: ${s['margin_minus_random_pp']:+.2f}$\,pp, 95\% CI $[{lo:+.2f}, {hi:+.2f}]$}} \\")
     tex += [r"\bottomrule", r"\end{tabular}",
             r"\caption{Main comparison on the two disjoint cohorts (never pooled). Corr./Harm: changes relative "
-            r"to CLIP only. Matched-random values are exact expectations; intervals use 10{,}000 within-class "
+            r"to CLIP only; the margin gate uses $m<3.28125$. Matched-random values are exact expectations; intervals use 10{,}000 within-class "
             r"bootstrap resamples with the threshold fixed.}",
             r"\label{tab:main}", r"\end{table}"]
     (RESULTS / "main_table.md").write_text("\n".join(md) + "\n")

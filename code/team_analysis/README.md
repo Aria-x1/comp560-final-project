@@ -9,6 +9,11 @@ python team_analysis/run_team_analysis.py    # everything below
 
 Tested on macOS (Darwin 25.6), Python 3.12.16, numpy 2.3.5, matplotlib 3.11.2.
 
+The runner also regenerates `error_analysis/*.csv` and synchronizes the main
+table and PDF figures into `paper/`. Compile `paper/main.tex` after this step.
+The `PASS` line belongs to the main-result check; successful completion ends
+with the runner's `Done` message after all stages finish.
+
 | Script | Output | Purpose |
 |---|---|---|
 | `main_results.py` | `results/main_table.{csv,md,tex}`, `results/main_results.json` | Main comparison table; recomputes accuracy, corrections/harms, matched-random expectation (closed form + 10,000-draw Monte Carlo), within-class bootstrap CI, McNemar sign test; **asserts** agreement with the handoff outputs |

@@ -12,13 +12,15 @@ python3.12 -m venv .venv
 source .venv/bin/activate                      # Windows: .\.venv\Scripts\activate
 python -m pip install -r requirements-plots.txt
 python run_all.py --plots                      # 1) handoff pipeline: pilot, follow-up, curves, tables, checks
-python team_analysis/run_team_analysis.py      # 2) Table 1, fixed-budget analysis, Fig. 1-2 (~1 min)
+python team_analysis/run_team_analysis.py      # 2) main table, fixed budgets, figures, error tables, paper assets
 ```
 
-Step 2 ends with `PASS: all headline numbers agree with the handoff outputs.` and
-fails if any number drifts. Both steps were tested from a fresh copy of this folder
-on macOS (Darwin 25.6), Python 3.12, on 2026-12-02; every output file matched,
-except a router timing value in `results/fresh/summary.json` that changes each run.
+Step 2 prints `PASS` during the main-result checks and raises an error if checked
+numbers or bootstrap intervals drift. It then completes the fixed-budget study,
+figures and error tables, and copies the generated main table and PDF figures
+into `../paper/`. Recompile the paper after rerunning these commands.
+Numerical results were verified on macOS, Python 3.12, on 2026-12-02.
+Runtime fields and generated PDF metadata can change between runs.
 
 ## Where each paper item comes from
 
@@ -29,9 +31,10 @@ except a router timing value in `results/fresh/summary.json` that changes each r
 | Fig. 2 (fixed budgets) | `team_analysis/figures/fig_batch_budget.*` | `team_analysis/make_figures.py` |
 | Fixed-budget numbers, appendix table | `team_analysis/results/batch_budget.{json,csv,tex}` | `team_analysis/batch_budget.py` |
 | Threshold sweep (28.4%, 7.8% peaks, 25% target) | `evidence/results/fresh_222_curve.csv`, `fresh_740_curve.csv`, `fresh_740.json` | `evidence/analyze_evidence.py`, `evidence/analyze_extension.py` |
-| Footnote (2,396 older images) | `evidence/results/historical_2396.json` | `evidence/analyze_evidence.py` |
+| Additional historical analysis (2,396 older images; outside the main paper) | `evidence/results/historical_2396.json` | `evidence/analyze_evidence.py` |
 | Pilot accounting, timing (48.7 s of 113.1 s) | `results/fresh/summary.json` | `run_pilot.py --fresh` |
-| Pre-registered follow-up plan | `evidence/extension_protocol.json`, `evidence/followup_hypothesis.json` | fixed before follow-up outputs were inspected |
+| Pre-specified primary follow-up plan and threshold sweep | `evidence/extension_protocol.json`, `evidence/followup_hypothesis.json` | specified before the fresh follow-up outputs were inspected; the fixed-budget study was added later |
+| Error breakdown and breed confusions | `error_analysis/summary.csv`, `breeds.csv`, `pairs.csv` | `error_analysis/make_tables.py` (also run by the team-analysis command) |
 | Per-image tables (for error analysis) | `tables/pilot_222.csv`, `tables/followup_740.csv`, `tables/calibration_111.csv` | `export_team_tables.py`; columns in `DATA_DICTIONARY.txt` |
 
 ## Folder contents
@@ -39,7 +42,7 @@ except a router timing value in `results/fresh/summary.json` that changes each r
 - `run_all.py`, `run_pilot.py`, `export_team_tables.py`, `check_results.py`: the handoff pipeline
 - `protocol.json`: sampling/threshold protocol
 - `data/`: recorded fresh Qwen outputs, CLIP predictions, run provenance and inference environment
-- `evidence/`: follow-up inputs/outputs, analysis scripts, pre-registration files, results and figures
+- `evidence/`: follow-up inputs/outputs, analysis scripts, pre-specified protocol files, results and figures
 - `team_analysis/`: analysis scripts and outputs (Table 1, Fig. 1-2, fixed-budget study)
 - `error_analysis/`: error tables for the Error Analysis section (`python error_analysis/make_tables.py tables`; case selection is described in `error_analysis/README.txt`)
 - `references/`: original summaries that `check_results.py` checks against
@@ -48,4 +51,20 @@ except a router timing value in `results/fresh/summary.json` that changes each r
 
 Generating *new* Qwen predictions needs an NVIDIA CUDA GPU and is not required to
 reproduce the paper.
+
+To regenerate just the error tables from this directory:
+
+```bash
+python error_analysis/make_tables.py tables
+```
+
+## Additional historical sensitivity analysis
+
+The 2,396 remaining images in `evidence/results/historical_2396.json` use older
+Qwen outputs. They are not pooled with either fresh cohort and are not used in
+the main paper's conclusions. Their margin-minus-random differences are +1.27,
++2.08 and +0.32 percentage points at the 10%, 25% and 50% calibration targets.
+The older run's full configuration is not recorded in this package; on the pilot
+images, its predictions differ from the fresh run in 3 of 222 cases. These files
+are retained for provenance and exploratory comparison.
 

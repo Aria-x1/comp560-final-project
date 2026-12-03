@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Validated 2-slot categorical palette (dataviz reference palette slots 1-2) + neutral ink.
+# Two policies use distinct colors; baselines use neutral gray.
 BLUE, ORANGE = "#2a78d6", "#eb6834"
 INK, INK2, MUTED, GRID = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e1"
 plt.rcParams.update({
@@ -31,7 +31,7 @@ def save(fig, name):
 
 
 def fig_accuracy_vs_calls():
-    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.7), sharey=True)
+    fig, axs = plt.subplots(1, 2, figsize=(5.5, 2.25), sharey=True)
     for ax, key, cohort in zip(axs, ["fresh_222", "fresh_740"], ["pilot_222", "followup_740"]):
         d = json.loads((ROOT / f"evidence/results/{key}.json").read_text())
         c = d["curve"]
@@ -43,12 +43,9 @@ def fig_accuracy_vs_calls():
         ax.plot(x, rnd, ls="--", color=INK2, lw=1.4, marker="D", ms=3.5, label="Matched random (expected)")
         ax.plot(x, acc, color=BLUE, lw=2, marker="o", ms=5, mec="white", mew=1, label="Margin routing", zorder=4)
         ax.scatter([x[3]], [acc[3]], s=110, facecolors="none", edgecolors=INK, lw=1.2, zorder=5)
-        ax.annotate(f"primary t=3.28\n{c[3]['correct']}/{d['n']}, {c[3]['calls']} calls",
-                    (x[3], acc[3]), xytext=(8, 30 if cohort == "pilot_222" else 12), textcoords="offset points", va="bottom", fontsize=7.5, color=INK)
-        dy = 10 if cohort == "pilot_222" else -10
-        ax.annotate(f"Always Qwen {acc[-1]:.2f}%", (x[-1], acc[-1]), xytext=(0, dy), textcoords="offset points",
-                    ha="right", va="bottom" if dy > 0 else "top", fontsize=7.5, color=INK2)
-        ax.set_title(LABELS[cohort]); ax.set_xlabel("Images sent to Qwen (%)")
+        ax.annotate("Median gate", (x[3], acc[3]), xytext=(0, 12),
+                    textcoords="offset points", ha="center", va="bottom", fontsize=7.5, color=INK)
+        ax.set_title(LABELS[cohort]); ax.set_xlabel("Qwen call rate (%)")
         ax.set_xticks([0, 25, 50, 75, 100]); ax.set_xlim(-3, 103); ax.set_ylim(86, 93)
     axs[0].set_ylabel("Top-1 accuracy (%)")
     h, l = axs[0].get_legend_handles_labels()
@@ -59,7 +56,7 @@ def fig_accuracy_vs_calls():
 
 def fig_batch_budget():
     rows = json.loads((RESULTS / "batch_budget.json").read_text())["rows"]
-    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.5), sharey=True)
+    fig, axs = plt.subplots(1, 2, figsize=(5.5, 2.25), sharey=True)
     for ax, cohort in zip(axs, ["pilot_222", "followup_740"]):
         ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
         ax.axhline(0, color=INK2, lw=1, ls="--")

@@ -1,127 +1,103 @@
-% ===================== Experiments and Results (owner: B) =====================
-% Self-contained folder: all paths are relative to this file's folder.
-%   tables/main_table.tex   figures/fig_accuracy_vs_calls.pdf   figures/fig_batch_budget.pdf
-%   references.bib (parkhi2012pets)
-% Requires \usepackage{booktabs,graphicx,amsmath}. If this folder is placed in a
-% subdirectory of the paper repo (e.g. sections/B/), use \graphicspath / \input paths
-% accordingly, or \usepackage{import} and \subimport{sections/B/}{experiments_results}.
-% Test compile: pdflatex standalone && bibtex standalone && pdflatex standalone (x2).
-% Every number below is produced by:  python run_all.py --plots
-%                                     python team_analysis/run_team_analysis.py
-
+% Reproduce from code/: python run_all.py --plots
+%                       python team_analysis/run_team_analysis.py
 \section{Experiments}
 \label{sec:experiments}
 
-We evaluate selective MLLM reranking on the Oxford-IIIT Pet
-dataset~\cite{parkhi2012pets} (37 cat and dog breeds). From a pool of 3{,}469
-images we drew three disjoint, class-stratified subsets with fixed seeds:
-calibration (111 images), pilot (222) and follow-up (740), i.e.\ 3, 6 and 20
-images per class. The follow-up image list and analysis plan were fixed before
-any of its MLLM outputs were inspected (\texttt{code/evidence/extension\_protocol.json},
-\texttt{code/evidence/followup\_hypothesis.json}). The cohorts are never pooled, and
-because the pool had been examined in earlier project work, neither is an
-untouched external test set. For each image, Qwen2.5-VL-7B-Instruct receives the
-five CLIP candidate breeds and is prompted to rank them; we parse only the
-top-ranked breed. Qwen was run on every evaluation image, and all policies are
-evaluated by replaying these recorded outputs, so they are compared on identical
-predictions.
+\paragraph{Data and protocol.}
+Oxford-IIIT Pet~\citep{parkhi2012pets} contains 37 cat and dog breeds. From a
+previously studied pool of 3,469 images, we sampled three disjoint,
+class-stratified subsets with fixed seeds: calibration (111 images), pilot
+(222), and follow-up (740), or 3, 6, and 20 images per breed. The follow-up
+sample, primary gate, and prelisted threshold sweep were specified before
+inspection of the fresh follow-up outputs. The fixed-budget score comparison
+was added later and is exploratory. The cohorts are never pooled; neither is
+an untouched external test set. Qwen was run on all 962 evaluation images.
+Policies replay the same saved outputs, estimating the calls each policy
+would require rather than rerunning inference.
 
-We compare four policies that differ only in which images reach Qwen.
-\emph{CLIP only} never calls it; \emph{Always Qwen} reranks every image.
-\emph{Margin routing} calls Qwen if and only if the CLIP margin $m$ (top-1 minus
-top-2 logit) is below $t$; the primary $t=3.28125$ is the median calibration
-margin, chosen without labels to target a 50\% call rate. \emph{Matched random}
-routes the same number $K$ of uniformly chosen images, with exact expected
-accuracy $\bar{x}+\tfrac{K}{N}(\bar{y}-\bar{x})$ for per-image CLIP and Qwen
-correctness $x$ and $y$; it separates the value of choosing \emph{which} images
-to route from that of calling Qwen at all.
+\paragraph{Policies and evaluation.}
+\emph{CLIP only} never invokes Qwen; \emph{Always Qwen} reranks every image.
+\emph{Margin routing} calls Qwen when the CLIP top-1 minus top-2 logit margin
+$m<t$. The primary $t=3.28125$ is the median calibration margin, selected
+without labels to target a 50\% calibration call rate. \emph{Matched random}
+routes exactly the same number $K$ of uniformly selected images. Its expected
+accuracy is $\bar{x}+\tfrac{K}{N}(\bar{y}-\bar{x})$, where $x$ and $y$ are
+per-image CLIP and Qwen correctness. This controls for the number of calls
+when evaluating which images a policy selects.
 
-We report accuracy, Qwen calls, corrections (CLIP wrong, final prediction
-correct) and harms (CLIP correct, final prediction wrong). Margin-minus-random
-differences carry 95\% intervals from 10{,}000 within-class bootstrap resamples
-at a fixed threshold, and comparisons with CLIP only use an exact two-sided
-McNemar test. Two analyses are exploratory: a threshold sweep over quantiles of
-the calibration margins (Fig.~\ref{fig:acc_calls}), and fixed budgets
-$b\in\{10,25,50\}\%$ that route the $K=\lfloor bN\rfloor$ images with the lowest
-margin or, alternatively, the lowest CLIP top-1 logit, with ties broken by image
-ID and rankings recomputed in every resample (Fig.~\ref{fig:budget}).
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.78\textwidth]{figures/fig_accuracy_vs_calls.pdf}
-  \caption{Accuracy versus share of images sent to Qwen (left: pilot; right: follow-up).
-  Margin-routing thresholds are the 10/25/50/75/90\% quantiles of the calibration
-  margins; the ring marks the primary $t=3.28125$. Curves start at CLIP only (0\%) and
-  end at Always Qwen (100\%). Matched random is the exact expectation. Non-primary
-  thresholds form an exploratory sweep, not tuned operating points.}
-  \label{fig:acc_calls}
-\end{figure*}
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.78\textwidth]{figures/fig_batch_budget.pdf}
-  \caption{Exploratory fixed-budget comparison: accuracy gain over matched random when
-  the $K$ lowest-margin (blue) or lowest-top-1-logit (orange) images are sent to Qwen.
-  Bars: 95\% within-class bootstrap intervals, no multiplicity adjustment. Exact values
-  and per-method accuracy, corrections and harms are in the repository
-  (\texttt{code/team\_analysis/}).}
-  \label{fig:budget}
-\end{figure*}
+We report accuracy, calls, corrections (CLIP wrong, final answer correct),
+and harms (CLIP correct, final answer wrong). Primary margin-minus-random
+differences use 95\% intervals from 10,000 within-class bootstrap resamples at
+a fixed threshold; comparisons with CLIP use exact two-sided McNemar tests.
+Exploratory analyses vary calibration quantiles or fix batch budgets
+$b\in\{0.10,0.25,0.50\}$ and select the $K=\lfloor bN\rfloor$ lowest-margin
+or lowest-top-1-logit images. Ties use image ID; rankings are recomputed in each
+bootstrap resample. Unlike fixed-$K$ selection, a calibration threshold need
+not produce the target call rate on a new cohort. Exploratory intervals are
+pointwise, with no multiplicity adjustment.
 
 \section{Results}
 \label{sec:results}
 
 \input{tables/main_table.tex}
 
-On the pilot cohort, margin routing matched the accuracy of always calling Qwen
-with about half as many calls (Table~\ref{tab:main}). Because Qwen changed none
-of the 109 images above the threshold, routing kept all 17 corrections and 14
-harms of Always Qwen. Its advantage over matched random was small and uncertain,
-$+0.66$ percentage points (pp) with a 95\% interval of $[-1.18, +2.54]$, and
-neither margin routing nor Always Qwen differed significantly from CLIP only
-(McNemar $p=0.72$). On the pilot, the 113 routed images accounted for 48.7~s of
-the 113.1~s recorded per-image Qwen inference time (excluding model loading and
-CLIP retrieval); this is a replay estimate, not a measured end-to-end speed-up.
+\paragraph{The original gate did not yield a stable gain.}
+On the pilot, margin routing matched Always Qwen with 113 rather than 222 calls
+(Table~\ref{tab:main}). Qwen changed none of the 109 high-margin predictions, so
+the gate retained all 17 corrections and 14 harms. The advantage over matched
+random was $+0.66$ percentage points (pp), with interval $[-1.18,+2.54]$;
+neither reranking policy differed significantly from CLIP (McNemar $p=0.72$).
+The selected images accounted for 48.7~s of the 113.1~s recorded per-image Qwen
+time, excluding model loading and CLIP retrieval. This is a replay estimate,
+not a measured end-to-end speed-up.
 
-The larger follow-up cohort did not reproduce the pilot gain: reranking every
-image was net harmful, and margin routing ended 0.27~pp below CLIP only
-(Table~\ref{tab:main}; McNemar $p=0.91$). Its gain over matched random,
-$+0.43$~pp $[-0.68, +1.52]$, was again indistinguishable from zero, so we find no
-stable accuracy gain from the original gate.
+\begin{samepage}
+On the follow-up, the gate corrected 40 predictions but harmed 42, ending
+0.27~pp below CLIP ($p=0.91$). Its advantage over matched random was again
+uncertain: $+0.43$~pp $[-0.68,+1.52]$. CLIP was correct on all 357 high-margin
+images in this cohort; retaining those answers avoided eight additional harms
+from Always Qwen. Thus the primary gate matched or exceeded Always Qwen in
+these two cohorts, but did not establish an improvement over CLIP itself.\par
+\end{samepage}
 
-In both cohorts CLIP was correct on every image above the threshold, so on the
-357 high-margin follow-up images routing avoided the 8 harms that would have
-lowered accuracy from 100\% to 97.76\%, whereas below the threshold Qwen led CLIP
-on the pilot (76.99\% versus 74.34\%) but was nearly tied on the follow-up
-(81.72\% versus 82.25\%). Margin routing therefore never performed worse than
-Always Qwen (tying it on the pilot and exceeding it on the follow-up), but could
-only improve on CLIP when the MLLM was itself more accurate on the uncertain
-images.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_accuracy_vs_calls.pdf}
+  \caption{Accuracy versus actual Qwen call rate. Thresholds use calibration
+  quantiles; rings mark the primary median gate. Endpoints are CLIP only and
+  Always Qwen. Random routing is the exact expectation at matched call counts.
+  Non-primary thresholds are an exploratory sweep, not tuned operating points.}
+  \label{fig:acc_calls}
+\end{figure}
 
-The threshold sweep suggests that any routing benefit is concentrated at small
-budgets, but the secondary threshold we specified in advance was not confirmed
-(Fig.~\ref{fig:acc_calls}). Accuracy peaked at a 28.4\% call rate on the pilot
-(90.09\%) and at 7.8\% on the follow-up (92.16\%, 58 calls; $+1.46$~pp over
-matched random, $[+0.28, +2.66]$), whereas the pre-specified 25\% target
-($t=1.796875$) reached 91.62\% with 220 calls on the follow-up but gained only
-$+1.21$~pp over random, with an interval of $[-0.23, +2.70]$.\footnote{The
-remaining 2{,}396 pool images ($3{,}469-111-222-740$), scored with cached Qwen
-outputs from an earlier run and never pooled, show the same pattern: $+1.27$,
-$+2.08$ and $+0.32$~pp over matched random at the 10, 25 and 50\% targets
-(\texttt{code/evidence/results/historical\_2396.json}). The package does not record
-that run's configuration; on the pilot images its predictions differ from our
-fresh outputs in 3 of 222 cases.} Because these curves were examined after the
-pilot and the intervals are pointwise without multiplicity correction, we treat
-the low-budget peak as a hypothesis for future validation, not an optimal
-threshold.
+\begin{samepage}
+\paragraph{Lower budgets warrant further investigation.}
+In the threshold sweep (Fig.~\ref{fig:acc_calls}), accuracy peaked at a 28.4\%
+call rate on the pilot (90.09\%) and at 7.8\% on the follow-up (92.16\%, 58
+calls). The latter exceeded matched random by $1.46$~pp $[0.28,2.66]$. The
+prespecified secondary threshold $t=1.796875$ (25\% calibration target) reached
+91.62\% with 220 follow-up calls, but its advantage over random remained
+uncertain: $1.21$~pp $[-0.23,2.70]$. These pointwise results motivate a
+low-budget hypothesis; they do not validate an optimal threshold.\par
+\end{samepage}
 
-In the fixed-budget comparison, both uncertainty scores outperformed random
-selection at 10\% and 25\%, but neither score was reliably better than the other
-(Fig.~\ref{fig:budget}). At those budgets both exceeded matched random by roughly
-1.6--3.7~pp in both cohorts, every interval excluding zero; at 50\%, margin
-selection was close to random ($+0.7$ and $+0.5$~pp, intervals including zero)
-while top-1 selection stayed ahead ($+1.6$ and $+1.9$~pp). Although the scores
-chose substantially different images (25 of 74 shared at the 10\% follow-up
-budget), their direct difference included zero at every budget (e.g.\ $-1.4$~pp,
-$[-2.7, +0.1]$, follow-up at 50\%), so we do not conclude that one score is
-superior.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_batch_budget.pdf}
+  \caption{Exploratory fixed-budget comparison. Each policy routes exactly $K$
+  images; points show accuracy differences from matched random. Error bars are
+  95\% within-class bootstrap intervals with rankings recomputed per resample,
+  without multiplicity adjustment.}
+  \label{fig:budget}
+\end{figure}
+
+At fixed 10\% and 25\% batch budgets (Fig.~\ref{fig:budget}), both scores
+exceeded matched random by approximately 1.6--3.7~pp in both cohorts, with all
+pointwise intervals excluding zero. At 50\%, margin selection was close to
+random ($+0.7$ and $+0.5$~pp, intervals including zero). Top-1 selection had
+positive point estimates in both cohorts, but its interval excluded zero only
+on the follow-up: pilot $+1.58$~pp $[-0.68,3.38]$; follow-up $+1.89$~pp
+$[0.54,3.04]$. The scores selected different images (25 of 74 shared at the
+10\% follow-up budget), yet every direct margin-minus-top-1 interval included
+zero. We therefore find no clear winner between the scores. Both cohorts had
+been inspected before this comparison, so independent validation is needed.

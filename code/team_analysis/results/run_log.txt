@@ -47,4 +47,5 @@ followup_740 25%: margin-top1 +0.00 pp [-1.76, +1.49], overlap 92/185
 followup_740 50%: margin-top1 -1.35 pp [-2.70, +0.14], overlap 254/370
 == make_figures.py
 Saved team_analysis/figures/fig_accuracy_vs_calls.{pdf,png,svg} and fig_batch_budget.{pdf,png,svg}
-Done. Outputs: team_analysis/results/ and team_analysis/figures/
+== error_analysis/make_tables.py
+Done. Analyses and error tables reproduced; paper table/figures synchronized.
