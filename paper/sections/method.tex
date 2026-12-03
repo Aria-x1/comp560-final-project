@@ -1,0 +1,5 @@
+% Insert immediately before B's Experiments section.
+\section{Method}
+Liu et al.'s RAR framework retrieves candidate labels from a CLIP-based memory and gives a multimodal language model the query image and the retrieved candidates for ranking~\cite{liu_rar}. Its few-shot settings can use labeled image examples, while its zero-shot settings can use text memory alone. We adopt the text-retrieval setting for breed classification and add a decision before reranking: when should we keep CLIP's first choice?
+
+For each image, we reuse five breed names and their scores from a cached CLIP ViT-B/16 retrieval run over breed names and aliases. We use no labeled reference images and perform no fine-tuning. If the gap between the two highest CLIP scores falls below the calibration threshold, Qwen2.5-VL-7B-Instruct receives the image and the five candidate names. We use its first parsed choice as the predicted breed. Otherwise, CLIP's first choice stands. The next section specifies the calibration rule and policy comparisons.

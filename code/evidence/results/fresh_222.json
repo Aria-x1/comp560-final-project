@@ -1,0 +1,158 @@
+{
+  "dataset": "fresh_222",
+  "n": 222,
+  "classes": 37,
+  "class_n_min": 6,
+  "class_n_max": 6,
+  "clip_accuracy_pct": 86.93693693693693,
+  "always_qwen_accuracy_pct": 88.28828828828829,
+  "candidate_recall_at5_pct": 100.0,
+  "new_inference_in_this_analysis": 0,
+  "curve": [
+    {
+      "calibration_budget_target_pct": 0.0,
+      "threshold": "none",
+      "calls": 0,
+      "actual_call_rate_pct": 0.0,
+      "correct": 193,
+      "accuracy_pct": 86.93693693693693,
+      "macro_accuracy_pct": 86.93693693693695,
+      "matched_random_expected_pct": 86.93693693693693,
+      "margin_minus_random_pp": 0.0,
+      "pointwise_95_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "corrections": 0,
+      "damages": 0
+    },
+    {
+      "calibration_budget_target_pct": 10.0,
+      "threshold": 0.46875,
+      "calls": 17,
+      "actual_call_rate_pct": 7.657657657657657,
+      "correct": 198,
+      "accuracy_pct": 89.1891891891892,
+      "macro_accuracy_pct": 89.1891891891892,
+      "matched_random_expected_pct": 87.04041879717556,
+      "margin_minus_random_pp": 2.1487703920136325,
+      "pointwise_95_ci_pp": [
+        0.0,
+        4.2630468306143925
+      ],
+      "corrections": 7,
+      "damages": 2
+    },
+    {
+      "calibration_budget_target_pct": 25.0,
+      "threshold": 1.796875,
+      "calls": 63,
+      "actual_call_rate_pct": 28.37837837837838,
+      "correct": 200,
+      "accuracy_pct": 90.09009009009009,
+      "macro_accuracy_pct": 90.09009009009009,
+      "matched_random_expected_pct": 87.32042853664476,
+      "margin_minus_random_pp": 2.769661553445335,
+      "pointwise_95_ci_pp": [
+        0.00801477152828837,
+        5.48261098936775
+      ],
+      "corrections": 15,
+      "damages": 8
+    },
+    {
+      "calibration_budget_target_pct": 50.0,
+      "threshold": 3.28125,
+      "calls": 113,
+      "actual_call_rate_pct": 50.9009009009009,
+      "correct": 196,
+      "accuracy_pct": 88.28828828828829,
+      "macro_accuracy_pct": 88.2882882882883,
+      "matched_random_expected_pct": 87.62478694911128,
+      "margin_minus_random_pp": 0.6635013391770084,
+      "pointwise_95_ci_pp": [
+        -1.1768525282038755,
+        2.5447406866325744
+      ],
+      "corrections": 17,
+      "damages": 14
+    },
+    {
+      "calibration_budget_target_pct": 75.0,
+      "threshold": 4.734375,
+      "calls": 167,
+      "actual_call_rate_pct": 75.22522522522522,
+      "correct": 196,
+      "accuracy_pct": 88.28828828828829,
+      "macro_accuracy_pct": 88.2882882882883,
+      "matched_random_expected_pct": 87.95349403457512,
+      "margin_minus_random_pp": 0.3347942537131665,
+      "pointwise_95_ci_pp": [
+        -0.5886291697102484,
+        1.2987987987987988
+      ],
+      "corrections": 17,
+      "damages": 14
+    },
+    {
+      "calibration_budget_target_pct": 90.0,
+      "threshold": 6.015625,
+      "calls": 197,
+      "actual_call_rate_pct": 88.73873873873875,
+      "correct": 196,
+      "accuracy_pct": 88.28828828828829,
+      "macro_accuracy_pct": 88.2882882882883,
+      "matched_random_expected_pct": 88.13610908205503,
+      "margin_minus_random_pp": 0.15217920623326053,
+      "pointwise_95_ci_pp": [
+        -0.26783540297053987,
+        0.6087168249330421
+      ],
+      "corrections": 17,
+      "damages": 14
+    },
+    {
+      "calibration_budget_target_pct": 100.0,
+      "threshold": "all",
+      "calls": 222,
+      "actual_call_rate_pct": 100.0,
+      "correct": 196,
+      "accuracy_pct": 88.28828828828829,
+      "macro_accuracy_pct": 88.2882882882883,
+      "matched_random_expected_pct": 88.28828828828829,
+      "margin_minus_random_pp": 0.0,
+      "pointwise_95_ci_pp": [
+        -1.1102230246251565e-14,
+        1.1102230246251565e-14
+      ],
+      "corrections": 17,
+      "damages": 14
+    }
+  ],
+  "strata": [
+    {
+      "group": "Rerank: low margin",
+      "n": 113,
+      "clip_correct": 84,
+      "qwen_correct": 87,
+      "clip_accuracy_pct": 74.33628318584071,
+      "qwen_accuracy_pct": 76.99115044247787,
+      "corrections": 17,
+      "damages": 14,
+      "net_correct_change": 3
+    },
+    {
+      "group": "Keep: high margin",
+      "n": 109,
+      "clip_correct": 109,
+      "qwen_correct": 109,
+      "clip_accuracy_pct": 100.0,
+      "qwen_accuracy_pct": 100.0,
+      "corrections": 0,
+      "damages": 0,
+      "net_correct_change": 0
+    }
+  ],
+  "bootstrap_seed": 20261120,
+  "interval_note": "Pointwise conditional bootstrap, fixed thresholds, 10000 within-class resamples. Supplementary exploratory analysis, no multiple-comparison adjustment."
+}

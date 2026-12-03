@@ -1,0 +1,57 @@
+{
+  "mode": "CPU evaluation of recorded outputs",
+  "new_model_calls": 0,
+  "python": "3.12.16",
+  "total_seconds": 21.405,
+  "steps": [
+    {
+      "command": [
+        "run_pilot.py",
+        "--fresh"
+      ],
+      "exit_code": 0,
+      "seconds": 3.869,
+      "log": "verification/01_run_pilot.log"
+    },
+    {
+      "command": [
+        "evidence/analyze_evidence.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.188,
+      "log": "verification/02_analyze_evidence.log"
+    },
+    {
+      "command": [
+        "evidence/analyze_extension.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.518,
+      "log": "verification/03_analyze_extension.log"
+    },
+    {
+      "command": [
+        "export_team_tables.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.028,
+      "log": "verification/04_export_team_tables.log"
+    },
+    {
+      "command": [
+        "check_results.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.017,
+      "log": "verification/05_check_results.log"
+    },
+    {
+      "command": [
+        "evidence/plot_evidence.py"
+      ],
+      "exit_code": 0,
+      "seconds": 12.785,
+      "log": "verification/06_plot_evidence.log"
+    }
+  ]
+}

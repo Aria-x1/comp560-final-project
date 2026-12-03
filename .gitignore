@@ -1,0 +1,16 @@
+.venv/
+.matplotlib/
+__pycache__/
+*.pyc
+.DS_Store
+/code/images/
+*.tar.gz
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

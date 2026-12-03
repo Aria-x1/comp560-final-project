@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lccc}
+\toprule
+Budget ($K$) & Margin $-$ rand. & Top-1 $-$ rand. & Margin $-$ top-1 \\
+\midrule
+\multicolumn{4}{l}{\textit{Pilot (N{=}222)}} \\
+10\% (22) & $+3.0$ {\scriptsize[$0.3$, $5.2$]} & $+2.6$ {\scriptsize[$1.2$, $4.6$]} & $+0.5$ {\scriptsize[$-3.2$, $2.7$]} \\
+25\% (55) & $+3.7$ {\scriptsize[$0.4$, $6.2$]} & $+2.4$ {\scriptsize[$0.1$, $5.0$]} & $+1.4$ {\scriptsize[$-2.3$, $4.1$]} \\
+50\% (111) & $+0.7$ {\scriptsize[$-1.1$, $2.7$]} & $+1.6$ {\scriptsize[$-0.7$, $3.4$]} & $-0.9$ {\scriptsize[$-3.2$, $2.3$]} \\
+\midrule
+\multicolumn{4}{l}{\textit{Follow-up (N{=}740)}} \\
+10\% (74) & $+1.6$ {\scriptsize[$0.5$, $3.0$]} & $+1.8$ {\scriptsize[$0.5$, $2.9$]} & $-0.1$ {\scriptsize[$-1.5$, $1.5$]} \\
+25\% (185) & $+1.8$ {\scriptsize[$0.2$, $3.2$]} & $+1.8$ {\scriptsize[$0.5$, $3.1$]} & $+0.0$ {\scriptsize[$-1.8$, $1.5$]} \\
+50\% (370) & $+0.5$ {\scriptsize[$-0.7$, $1.7$]} & $+1.9$ {\scriptsize[$0.5$, $3.0$]} & $-1.4$ {\scriptsize[$-2.7$, $0.1$]} \\
+\bottomrule
+\end{tabular}
+\caption{Fixed-budget comparison (exploratory): accuracy differences in pp, with 95\% within-class bootstrap intervals (no multiplicity adjustment), when the $K=\lfloor bN\rfloor$ lowest-margin or lowest-top-1-logit images are sent to Qwen. Per-method accuracy, corrections and harms at each budget are listed in the repository (\texttt{team\_analysis/}).}
+\label{tab:budget}
+\end{table}

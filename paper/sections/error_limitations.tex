@@ -1,0 +1,10 @@
+% Insert after B's Results section.
+\section{Error Analysis and Limitations}
+\paragraph{Where errors arose.}
+The true breed appeared in all 222 pilot shortlists and 739 of 740 follow-up shortlists. Under the primary gate, 70 follow-up images were misclassified. In 42 cases, Qwen replaced a correct CLIP answer. In 27, CLIP ranked the true breed below first and Qwen also chose an incorrect candidate. Only one error arose from a missing candidate: both models selected British Shorthair for \texttt{Bombay\_93.jpg}, whose shortlist omitted Bombay.
+
+\paragraph{When a second opinion helped or hurt.}
+Two pilot examples illustrate why a small margin alone cannot predict the direction of a change. On \texttt{Bengal\_74.jpg} (margin 0.53125), Qwen promoted the correct Bengal label from second place over Egyptian Mau. On \texttt{Birman\_192.jpg} (0.46875), CLIP already ranked Birman first, ahead of Ragdoll. Qwen chose Siamese, the third candidate. Some confusions recurred beyond these examples. Qwen changed a correct Staffordshire Bull Terrier prediction to American Pit Bull Terrier for 5 of 6 images of the true breed in the pilot and 13 of 20 in the follow-up. Changes also helped on the follow-up: for 5 of 20 American Bulldogs, Qwen corrected CLIP's Boxer prediction. Denominators here count all images of the true breed in each cohort.
+
+\paragraph{Limitations.}
+Both cohorts come from one previously examined image pool, with only 6 or 20 examples per breed. The observed breed confusions motivate further testing on independently sampled images. With one shortlist size, prompt and reranker, we cannot attribute those confusions to any particular visual cue or determine whether another configuration would resolve them. Our endpoint is top-1 accuracy. Replaying saved predictions estimates the calls each policy would require; end-to-end deployment latency remains unmeasured.

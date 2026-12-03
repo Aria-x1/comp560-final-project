@@ -1,0 +1,26 @@
+{
+  "dataset": "OxfordPets",
+  "protocol": "strict zero-shot CLIP-text-to-Qwen reranking",
+  "candidate_k": 5,
+  "input_n": 3669,
+  "excluded_n": 200,
+  "output_n": 3469,
+  "clip_correct": 3089,
+  "clip_accuracy": 0.8904583453444797,
+  "candidate_recall_count": 3454,
+  "candidate_recall": 0.9956759873162294,
+  "confirmation_path_sha256": "83ff39eb1d5aad530e7abcf142be4d58baeb522549f01bce5d1e922172cad7db",
+  "excluded_path_sha256": "bda44b322759975c049c1ccffbc9e81f951c4987c1a1c375ee1d8b3ed7f15d46",
+  "alias_predictions": "RAR/CLIP-Cls/output/ZeroshotCLIP_topk_alias/vit_b16/oxford_pets_top15/predictions.pth",
+  "classnames": "RAR/CLIP-Cls/output/ZeroshotCLIP_topk_alias/vit_b16/oxford_pets_top15/classnames.pth",
+  "exclude_jsonl": "RAR/CLIP-Cls/output/rerank_inputs/oxford_pets_fusion_top5_random200_seed42.jsonl",
+  "protocol_checks": {
+    "uses_labeled_training_images": false,
+    "uses_image_prototypes": false,
+    "uses_knn_memory": false,
+    "uses_target_validation_labels": false,
+    "uses_test_labels_for_inference": false,
+    "test_labels_stored_for_offline_scoring_only": true,
+    "qwen_decision_rule": "direct deterministic reranking; no selected threshold"
+  }
+}

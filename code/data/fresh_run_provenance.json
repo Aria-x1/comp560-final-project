@@ -1,0 +1,16 @@
+{
+  "recorded_after_completion": true,
+  "frozen_sampling_protocol": "../protocol.json",
+  "sampling_protocol_sha256": "2641db279137297b048b62ecf354bee5ada4c5b899892ec9055dcff7dcd6940f",
+  "extension": "Fresh Qwen inference replaces historical Qwen predictions only; cached CLIP candidates, image IDs and routing rule are unchanged.",
+  "actual_model_calls": 222,
+  "actual_clip_calls": 0,
+  "inputs_sha256": "250d15ea6b2bdd4a128d3c718c9f5c10a2008976ec13358a7b471d438039ad31",
+  "outputs_sha256": "a467f060f8c0c45b03e91d4d58199446f18f23bb5283d57bf5c82f9c17f89618",
+  "helper_sha256": "cbf4cc54bd3e0090f26e11c9fc8f3534db9f66d23b169970c85d4605d6a803d3",
+  "runner_sha256": "5a717328de937f97789f7199e451715b29a2c06feca85162897660ed3195d6d0",
+  "model_environment": "inference_environment.json",
+  "analysis_python": "3.12.14",
+  "analysis_numpy": "2.3.5",
+  "known_limit": "The image pool was previously studied; this is exploratory."
+}

@@ -1,0 +1,9 @@
+{
+  "primary": "Retain 50% calibration target and threshold 3.28125",
+  "secondary": "Evaluate 25% calibration target, threshold 1.796875, plus the complete prelisted budget grid",
+  "reason": "Exploratory pilot and disjoint historical sensitivity curves suggest benefit may concentrate at very low margins. The full 740 image list was fixed before these analyses.",
+  "selection_rule": "No sample replacement, no new threshold optimization from 740 outcomes, no merging fresh and historical outputs",
+  "claim_boundary": "Secondary evidence and all budgets reported; no claim of universally optimal threshold or external unseen test set.",
+  "recorded_before_inspecting_740_predictions": true,
+  "inference_in_progress_when_written": true
+}

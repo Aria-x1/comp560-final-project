@@ -1,0 +1,20 @@
+{
+  "source": "Exact images copied from inference server",
+  "images": [
+    {
+      "id": "Bengal_74.jpg",
+      "source_path": "/research/cvl-jlei/rar_project/RAR/CLIP-Cls/data/oxford_pets/images/Bengal_74.jpg",
+      "sha256": "fe37a42d1d328994d439fa1405d7dfdb2167cc6ef6d830bf329f854f4805d2e3"
+    },
+    {
+      "id": "Birman_192.jpg",
+      "source_path": "/research/cvl-jlei/rar_project/RAR/CLIP-Cls/data/oxford_pets/images/Birman_192.jpg",
+      "sha256": "008ab3d9e8f8d0d8296c381e9e9b8b01671ed092271bbe79a6bb89d91012c42c"
+    },
+    {
+      "id": "Abyssinian_202.jpg",
+      "source_path": "/research/cvl-jlei/rar_project/RAR/CLIP-Cls/data/oxford_pets/images/Abyssinian_202.jpg",
+      "sha256": "abef3cf8e6fa4a6c58cfd26bd4295ef8ce7cac3c31af0c2c5e39676d273f095e"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+TEAM CSV GUIDE
+
+pilot_222.csv and followup_740.csv each have one row per image.
+  image_id: basename used to locate the public image locally.
+  true_breed: ground truth, for scoring/analysis only.
+  clip_prediction / qwen_prediction: recorded top-one predictions.
+  clip_correct / qwen_correct: 0 or 1.
+  clip_top1_logit / clip_top2_logit: highest two cached CLIP scores; not probabilities.
+  margin: top1 minus top2 logit.
+  primary_selected: 1 when margin < 3.28125.
+  primary_correct: correctness after applying that primary selective rule.
+  qwen_effect_if_called: correction, harm, both_correct or both_wrong. This describes
+    the possible change if Qwen is used. For actual primary-policy corrections/harm,
+    also require primary_selected == 1.
+  gt_in_top5: whether the correct class is present in the candidate list.
+  candidate_names_json: the five candidate names in CLIP order, serialized as JSON.
+  parse_mode: how the model response was parsed, including any fallback.
+
+calibration_111.csv contains image_id, true_breed and margin. Its median margin
+is 3.28125. Labels were not used to choose the original median threshold. Top-one
+scores are not bundled for these 111 calibration images.
+
+Metric definitions:
+  accuracy = mean(correct)
+  correction = CLIP wrong and final policy correct
+  harm = CLIP correct and final policy wrong
+  net correct change = corrections - harm
+  matched-random expected accuracy at K calls out of N:
+      mean(clip_correct) + (K/N) * mean(qwen_correct - clip_correct)
+  This is an expected value, not necessarily the accuracy of one random subset.
+
+The raw model logs contain old absolute server paths. The exported CSV image_id
+does not require those server directories. Never pool fresh and historical model
+outputs without an explicit, justified analysis design.

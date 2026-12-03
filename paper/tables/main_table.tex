@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Acc.\,(\%) & Calls & Corr. & Harm & Net \\
+\midrule
+\multicolumn{6}{l}{\textit{Pilot (N{=}222)}} \\
+CLIP only & 86.94 & 0 & 0 & 0 & 0 \\
+Always Qwen & 88.29 & 222 & 17 & 14 & $+3$ \\
+Margin ($m{<}3.28$) & 88.29 & 113 & 17 & 14 & $+3$ \\
+Random (exp.) & 87.62 & 113 & 8.7 & 7.1 & $+1.5$ \\
+\multicolumn{6}{l}{\quad Margin $-$ random: $+0.66$\,pp, 95\% CI $[-1.18, +2.54]$} \\
+\midrule
+\multicolumn{6}{l}{\textit{Follow-up (N{=}740)}} \\
+CLIP only & 90.81 & 0 & 0 & 0 & 0 \\
+Always Qwen & 89.46 & 740 & 40 & 50 & $-10$ \\
+Margin ($m{<}3.28$) & 90.54 & 383 & 40 & 42 & $-2$ \\
+Random (exp.) & 90.11 & 383 & 20.7 & 25.9 & $-5.2$ \\
+\multicolumn{6}{l}{\quad Margin $-$ random: $+0.43$\,pp, 95\% CI $[-0.68, +1.52]$} \\
+\bottomrule
+\end{tabular}
+\caption{Main comparison on the two disjoint cohorts (never pooled). Corr./Harm: changes relative to CLIP only. Matched-random values are exact expectations; intervals use 10{,}000 within-class bootstrap resamples with the threshold fixed.}
+\label{tab:main}
+\end{table}

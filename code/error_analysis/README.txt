@@ -1,0 +1,5 @@
+Place method.tex before B's Experiments and error_limitations.tex after Results. Append rar.bib to the shared bibliography or use the team's existing citation key for the same paper. B already covers splits, threshold calibration, matched controls and budgets.
+
+All counts use the original median gate. summary.csv contains the compact error table. breeds.csv includes every breed, including zero changes. pairs.csv gives each observed true/incorrect breed pair by outcome. For corrections the incorrect breed came from CLIP; for harms it came from Qwen. Denominators cover all images of that true breed and all changes of the corresponding type in the cohort.
+
+Case selection: the two pilot images are the pre-existing presentation demo's correction and harm. Both images were inspected. The Bengal is shown side-on with spots on its flank. The Birman is seated facing the camera with a pale body and dark face. These observations do not identify which features Qwen used. The third example is the sole follow-up retrieval miss and is described from its prediction record. Repeated breed pairs were chosen by frequency in the follow-up.

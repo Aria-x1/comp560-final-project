@@ -1,0 +1,13 @@
+{
+  "model": "/research/cvl-jlei/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "torch_version": "2.5.1+cu121",
+  "gpu": "NVIDIA RTX A6000",
+  "model_load_seconds": 6.2345148851163685,
+  "input_sha256": "e7702304eef451262c00bcb82eda596688b45f9dedc59cc701747cf82d03b0c4",
+  "new_qwen_calls": 740,
+  "new_clip_calls": 0,
+  "max_pixels": 802816,
+  "max_new_tokens": 128,
+  "temperature": "do_sample=False",
+  "timing": "synchronized per-image full rerank_one call; includes preprocessing and decoding, excludes model load"
+}

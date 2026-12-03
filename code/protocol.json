@@ -1,0 +1,26 @@
+{
+  "created_date": "2026-11-17",
+  "source_path": "/Users/leijianan/Downloads/Yiyang Research/experiments/adaptive_k_rar/results/strict_zero_shot_oxford_pets/analysis/strict_zero_shot_per_image.csv",
+  "source_sha256": "970c5e402f839d2876a1719bf12793e5058b525cb6f42aff5445d44d80b22ed6",
+  "source_kind": "pre-existing actual CLIP/Qwen per-image predictions",
+  "new_model_inference": false,
+  "scope": "exploratory cached-output pilot, not a fresh unseen benchmark",
+  "sampling_seed": 20261119,
+  "sampling": "sort class labels and image basenames; sample without replacement 3 calibration and 6 evaluation images per class with Python random.Random(20261119)",
+  "calibration_n": 111,
+  "evaluation_n": 222,
+  "primary_threshold": "median calibration CLIP logit margin; call iff margin < threshold",
+  "threshold_uses_labels": false,
+  "methods": [
+    "CLIP only",
+    "Always Qwen",
+    "Margin routing",
+    "Matched random routing"
+  ],
+  "random_repeats": 10000,
+  "bootstrap_repeats": 10000,
+  "outcome_based_selection": false,
+  "latency": "Not measured; no cached model-inference timings available. Router/evaluation runtime is not inference latency.",
+  "setting_change": "Existing zero-shot CLIP alias-text retrieval, 5 candidates, not the planned four-shot image memory",
+  "prior_use": "Source pool already analyzed in prior research. Resplitting does not create a new untouched test set."
+}

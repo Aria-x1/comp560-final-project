@@ -1,0 +1,90 @@
+\documentclass{article}
+
+% Official NeurIPS 2023 style file (neurips_2023.sty) must sit next to this file.
+% [final] shows author names (course requires names + PIDs); do not edit margins/fonts.
+\usepackage[final]{neurips_2023}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\title{When Should a Multimodal LLM Overrule CLIP? Margin-Based Selective Reranking on Oxford-IIIT Pet}
+
+\author{%
+  Jianan Lei (PID: \texttt{TODO}) \And
+  Jingxi Chai (PID: \texttt{730705228}) \And
+  Xinyi Xu (PID: \texttt{730703821}) \And
+  Yanqiu Hu (PID: \texttt{730664676}) \\
+  University of North Carolina at Chapel Hill \\
+  COMP 560 Final Project
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Retrieve-and-rerank pipelines let a multimodal LLM (MLLM) rerank the candidate
+labels of a CLIP retriever, but calling the MLLM on every image is expensive and
+can overturn correct CLIP predictions. We study a simple gate: call the MLLM
+only when CLIP's top-1/top-2 margin is below a threshold set without labels from
+a calibration split. On Oxford-IIIT Pet (37 breeds) with Qwen2.5-VL-7B-Instruct,
+the gate matched always-reranking on a 222-image pilot (88.29\% vs.\ 86.94\% for
+CLIP) using about half the calls, but did not reproduce the gain on a
+pre-specified 740-image follow-up (90.54\% vs.\ 90.81\%). Its advantage over
+random routing of the same number of images was not distinguishable from zero in
+either cohort. Exploratory low-budget analyses suggest that uncertainty-based
+selection beats random selection at small budgets, which we report as a
+hypothesis rather than a finding. We analyze where reranking helps and hurts and
+release code that reproduces every number.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Fine-grained recognition is a natural fit for retrieve-and-rerank: CLIP~\cite{radford2021clip}
+cheaply narrows 37 breeds to a short list, and an MLLM can inspect the image
+against that list. The MLLM is the expensive part, and it is not uniformly
+better than the retriever: when CLIP is already confident, a second opinion can
+only hurt. This raises a practical question: \emph{on which images is the MLLM
+worth calling?}
+
+We test one natural answer, a label-free margin gate, against the baselines that
+make the answer interpretable (CLIP only, always rerank, and a matched-random
+router that spends the same number of calls). Our contributions are:
+(i)~a controlled comparison of these policies on identical recorded MLLM
+outputs, with cohorts and analysis plan fixed before inspecting the follow-up;
+(ii)~an honest negative-to-inconclusive result: the pilot gain does not replicate;
+and (iii)~an error analysis of when reranking corrects or harms CLIP.
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{Retrieval-augmented recognition with MLLMs.}
+RAR~\cite{liu_rar} retrieves candidate labels from a CLIP-based memory and asks
+an MLLM to rank them; we build on its zero-shot text-memory setting and add a
+decision about \emph{whether} to rerank. \paragraph{Selective prediction and
+model cascades.} Selective classification~\cite{geifman2017selective} abstains
+when confidence is low, and LLM cascades such as FrugalGPT~\cite{chen2023frugalgpt}
+route queries to a larger model only when needed. Our gate applies the same idea
+to the CLIP-to-MLLM handoff, using CLIP's logit margin as the confidence signal.
+The base models are CLIP~\cite{radford2021clip} and Qwen2.5-VL~\cite{bai2025qwen25vl}.
+
+\input{sections/method}
+\input{sections/experiments_results}
+\input{sections/error_limitations}
+
+\section{Conclusion}
+\label{sec:conclusion}
+A label-free margin gate halves MLLM calls but shows no stable accuracy gain over
+CLIP or over random routing; low-budget uncertainty routing needs validation on
+independent images.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

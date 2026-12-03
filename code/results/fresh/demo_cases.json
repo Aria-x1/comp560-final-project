@@ -1,0 +1,110 @@
+[
+  {
+    "image_path": "/research/cvl-jlei/rar_project/RAR/CLIP-Cls/data/oxford_pets/images/Bengal_74.jpg",
+    "gt_id": "5",
+    "gt_name": "bengal",
+    "clip_pred_name": "egyptian_mau",
+    "qwen_pred_name": "bengal",
+    "clip_correct": 0,
+    "qwen_correct": 1,
+    "predictions_disagree": "1",
+    "gt_in_candidates": 1,
+    "clip_logit_margin": "0.53125",
+    "qwen_parse_mode": "literal_names",
+    "image_id": "Bengal_74.jpg",
+    "margin": 0.53125,
+    "historical_qwen_pred_name": "bengal",
+    "candidate_names": [
+      "egyptian_mau",
+      "bengal",
+      "abyssinian",
+      "maine_coon",
+      "siamese"
+    ],
+    "candidate_logits": [
+      34.5625,
+      34.03125,
+      30.953125,
+      27.84375,
+      27.765625
+    ],
+    "qwen_response": "['bengal']",
+    "latency_seconds": 0.3656903291121125,
+    "route": "rerank",
+    "final_pred": "bengal",
+    "final_correct": 1,
+    "outcome": "correction"
+  },
+  {
+    "image_path": "/research/cvl-jlei/rar_project/RAR/CLIP-Cls/data/oxford_pets/images/Birman_192.jpg",
+    "gt_id": "6",
+    "gt_name": "birman",
+    "clip_pred_name": "birman",
+    "qwen_pred_name": "siamese",
+    "clip_correct": 1,
+    "qwen_correct": 0,
+    "predictions_disagree": "1",
+    "gt_in_candidates": 1,
+    "clip_logit_margin": "0.46875",
+    "qwen_parse_mode": "literal_names",
+    "image_id": "Birman_192.jpg",
+    "margin": 0.46875,
+    "historical_qwen_pred_name": "siamese",
+    "candidate_names": [
+      "birman",
+      "ragdoll",
+      "siamese",
+      "persian",
+      "british_shorthair"
+    ],
+    "candidate_logits": [
+      34.125,
+      33.65625,
+      32.96875,
+      29.453125,
+      28.59375
+    ],
+    "qwen_response": "['siamese']",
+    "latency_seconds": 0.3261689101345837,
+    "route": "rerank",
+    "final_pred": "siamese",
+    "final_correct": 0,
+    "outcome": "damage"
+  },
+  {
+    "image_path": "/research/cvl-jlei/rar_project/RAR/CLIP-Cls/data/oxford_pets/images/Abyssinian_202.jpg",
+    "gt_id": "0",
+    "gt_name": "abyssinian",
+    "clip_pred_name": "abyssinian",
+    "qwen_pred_name": "abyssinian",
+    "clip_correct": 1,
+    "qwen_correct": 1,
+    "predictions_disagree": "0",
+    "gt_in_candidates": 1,
+    "clip_logit_margin": "3.96875",
+    "qwen_parse_mode": "literal_names",
+    "image_id": "Abyssinian_202.jpg",
+    "margin": 3.96875,
+    "historical_qwen_pred_name": "abyssinian",
+    "candidate_names": [
+      "abyssinian",
+      "siamese",
+      "bengal",
+      "egyptian_mau",
+      "british_shorthair"
+    ],
+    "candidate_logits": [
+      35.25,
+      31.28125,
+      29.5625,
+      29.171875,
+      28.75
+    ],
+    "qwen_response": "['abyssinian']",
+    "latency_seconds": 0.6327293650247157,
+    "route": "keep",
+    "final_pred": "abyssinian",
+    "final_correct": 1,
+    "outcome": "unchanged"
+  }
+]
